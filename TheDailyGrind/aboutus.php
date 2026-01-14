@@ -3,95 +3,98 @@
 Template Name: About Us
 Template Post Type: page
 */
+get_header();
 ?>
 
-<?php get_header(); ?>
 
-<!-- ================= ABOUT HERO ================= -->
-<section class="bg-gray-50">
-  <div class="mx-auto max-w-screen-xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-center">
+<!-- HERO -->
+<section class="about-hero">
+    <h1>Our Coffee Story</h1>
+    <p>Brewing passion, serving community, one cup at a time</p>
+</section>
 
-      <!-- TEXT -->
-      <div>
-        <h1 class="text-3xl font-bold text-gray-900 sm:text-4xl">
-          Empowering the Next Generation of Digital Creators
-        </h1>
-
-        <p class="mt-6 text-gray-700 leading-relaxed">
-          At <strong>Digital School</strong>, we believe learning technology should be creative, engaging,
-          and future-focused. Our goal is to inspire students to think critically, build confidently,
-          and turn ideas into real digital products.
-        </p>
-
-        <p class="mt-4 text-gray-700 leading-relaxed">
-          Through hands-on projects and modern tools, we help learners explore programming,
-          design, and digital innovation in a practical and enjoyable way.
-        </p>
-      </div>
-
-      <!-- IMAGE -->
-      <div>
-        <img
-          src="<?php echo esc_url( get_theme_file_uri('images/aboutus.png') ); ?>"
-          alt="About Digital School"
-          class="w-full rounded-2xl shadow-lg"
-        />
-      </div>
-
+<!-- Coffee Story / Values Section -->
+<section class="about-section">
+    <h2>Our Coffee Philosophy</h2>
+    <div class="grid-3x2">
+        <div>
+            <div class="icon"><i class="fa-solid fa-mug-saucer" style="color: #683f06;"></i></div>
+            <h3>Quality Beans</h3>
+            <p>We source only the finest coffee beans from sustainable farms worldwide.</p>
+        </div>
+        <div>
+            <div class="icon"><i class="fa-solid fa-seedling"style="color: #683f06;"></i></div>
+            <h3>Sustainable Practices</h3>
+            <p>Our processes are designed to protect the environment and support communities.</p>
+        </div>
+        <div>
+            <div class="icon"><i class="fa-solid fa-people-group"style="color: #683f06;"></i></div>
+            <h3>Community</h3>
+            <p>Our café is a gathering place where people connect and make memories.</p>
+        </div>
+        <div>
+            <div class="icon"><i class="fa-solid fa-truck-fast"style="color: #683f06;"></i></div>
+            <h3>Fast Service</h3>
+            <p>We make sure every cup is served quickly without compromising quality.</p>
+        </div>
+        <div>
+            <div class="icon"><i class="fa-solid fa-gift"style="color: #683f06;"></i></div>
+            <h3>Special Offers</h3>
+            <p>Enjoy discounts and promotions to make your coffee experience even better.</p>
+        </div>
+        <div>
+            <div class="icon"><i class="fa-solid fa-bell-concierge"style="color: #683f06;"></i></div>
+            <h3>Support</h3>
+            <p>Our team is ready to assist you with any questions or concerns you may have.</p>
+        </div>
     </div>
-  </div>
 </section>
 
-<!-- ================= MISSION & VALUES ================= -->
-<section class="bg-white">
-  <div class="mx-auto max-w-screen-xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-8 md:grid-cols-3 text-center">
 
-      <div class="rounded-2xl bg-gray-50 p-6 shadow-sm">
-        <h3 class="text-xl font-semibold text-gray-900">Our Mission</h3>
-        <p class="mt-3 text-gray-600">
-          To provide high-quality digital education that prepares students
-          for real-world challenges and future careers.
-        </p>
-      </div>
 
-      <div class="rounded-2xl bg-gray-50 p-6 shadow-sm">
-        <h3 class="text-xl font-semibold text-gray-900">Our Vision</h3>
-        <p class="mt-3 text-gray-600">
-          A world where every student has the skills and confidence
-          to create, innovate, and succeed digitally.
-        </p>
-      </div>
 
-      <div class="rounded-2xl bg-gray-50 p-6 shadow-sm">
-        <h3 class="text-xl font-semibold text-gray-900">Our Values</h3>
-        <p class="mt-3 text-gray-600">
-          Creativity, curiosity, collaboration, and continuous learning
-          guide everything we do.
-        </p>
-      </div>
+<!-- TEAM (DYNAMIC) -->
+<section class="team-section">
+    <div class="about-container">
+        <h2>Meet Our Team</h2>
+        <div class="team-grid">
 
+        <?php
+        $team = new WP_Query([
+            'post_type' => 'post',
+            'posts_per_page' => -1,
+            'category_name' => 'team',
+            'orderby' => 'title',
+            'order' => 'ASC',
+        ]);
+
+        if ($team->have_posts()) :
+            while ($team->have_posts()) : $team->the_post();
+                $role = function_exists('get_field') ? get_field('role') : '';
+        ?>
+            <div class="team-member">
+                <div class="team-photo">
+                    <?php if (has_post_thumbnail()) {
+                        the_post_thumbnail('medium', ['alt' => get_the_title()]);
+                    } ?>
+                </div>
+                <h4><?php the_title(); ?></h4>
+                <?php if ($role): ?>
+                    <p><?php echo esc_html($role); ?></p>
+                <?php endif; ?>
+            </div>
+        <?php
+            endwhile;
+            wp_reset_postdata();
+        else :
+            echo '<p style="color:#fff;">No team members found.</p>';
+        endif;
+        ?>
+
+        </div>
     </div>
-  </div>
 </section>
 
-<!-- ================= CTA ================= -->
-<section class="bg-gray-900">
-  <div class="mx-auto max-w-screen-xl px-4 py-16 sm:px-6 lg:px-8 text-center">
-    <h2 class="text-3xl font-bold text-white">
-      Learn. Create. Innovate.
-    </h2>
 
-    <p class="mt-4 text-gray-300 max-w-2xl mx-auto">
-      Join Digital School and start building the skills that will shape your future.
-    </p>
-
-    <a href="/contact"
-       class="inline-block mt-6 rounded-xl bg-white px-8 py-3 font-semibold text-gray-900 hover:bg-gray-100 transition">
-      Contact Us
-    </a>
-  </div>
-</section>
 
 <?php get_footer(); ?>

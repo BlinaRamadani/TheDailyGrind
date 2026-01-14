@@ -11,6 +11,8 @@
         <div class="post-thumb">
             <?php the_post_thumbnail('large'); ?>
         </div>
+       <?php else: ?>
+        <p>No thumbnail set for this post.</p>
        <?php endif; ?>
 
        <div class="post-content">
@@ -23,7 +25,6 @@
                 <?php if(comments_open() || get_comments_number()) :
                     comments_template();
                 endif; ?>
-            </div>
             </div>
             </article>
 

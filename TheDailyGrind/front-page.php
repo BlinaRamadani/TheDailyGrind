@@ -1,535 +1,114 @@
 <?php get_header(); ?>
 
-<style>
-
-body, html {
-    margin: 0;
-    padding: 0;
-    font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
-    background: #faf7f2;
-    color: #2c2c2c;
-}
-
-header, .site-header {
-    margin-bottom: 0 !important;
-    padding-bottom: 0 !important;
-}
-
-
-.coffee-hero {
-    width: 100%;
-    height: 100vh;
-    background: linear-gradient(135deg, rgba(196, 154, 108, 0.2) 0%, rgba(74, 47, 23, 0.3) 100%),
-                url('<?php echo get_template_directory_uri(); ?>/assets/img/coffee-hero.jpg') center/cover no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    text-align: center;
-    color: #fff;
-    overflow: hidden;
-}
-
-.coffee-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(15, 7, 2, 0.4) 0%, rgba(15, 7, 2, 0.7) 100%);
-    animation: heroFade 1.2s ease-out;
-}
-
-@keyframes heroFade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-.coffee-hero-content {
-    position: relative;
-    z-index: 2;
-    padding: 0 20px;
-    animation: slideUp 1s ease-out;
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.coffee-hero h1 {
-    font-size: 72px;
-    font-weight: 800;
-    margin-bottom: 20px;
-    letter-spacing: -1px;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    line-height: 1.1;
-}
-
-.coffee-hero p {
-    font-size: 24px;
-    opacity: 0.95;
-    font-weight: 300;
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
-}
-
-.coffee-btn {
-    display: inline-block;
-    margin-top: 35px;
-    padding: 16px 48px;
-    background: linear-gradient(135deg, #c49a6c 0%, #a47c50 100%);
-    color: white;
-    border-radius: 50px;
-    text-decoration: none;
-    font-size: 18px;
-    font-weight: 600;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 8px 25px rgba(196, 154, 108, 0.4);
-    letter-spacing: 0.5px;
-}
-
-.coffee-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 35px rgba(196, 154, 108, 0.5);
-    background: linear-gradient(135deg, #a47c50 0%, #8b6844 100%);
-}
-
-
-.coffee-features {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    max-width: 1200px;
-    margin: 100px auto;
-    padding: 0 30px;
-}
-
-.feature-box {
-    flex: 1;
-    background: linear-gradient(145deg, #ffffff 0%, #fefdfb 100%);
-    padding: 45px 30px;
-    text-align: center;
-    border-radius: 24px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid rgba(196, 154, 108, 0.1);
-    position: relative;
-    overflow: hidden;
-}
-
-.feature-box::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, #c49a6c 0%, #a47c50 100%);
-    transform: scaleX(0);
-    transition: transform 0.4s ease;
-}
-
-.feature-box:hover::before {
-    transform: scaleX(1);
-}
-
-.feature-box:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.12);
-}
-
-.feature-box h3 {
-    margin-bottom: 15px;
-    font-size: 24px;
-    font-weight: 700;
-    color: #2c2c2c;
-}
-
-.feature-box p {
-    color: #6a6a6a;
-    line-height: 1.6;
-    font-size: 16px;
-}
-
-
-.about-section {
-    display: flex;
-    align-items: center;
-    max-width: 1200px;
-    margin: 120px auto;
-    padding: 0 30px;
-    gap: 70px;
-}
-
-.about-image, .about-text {
-    width: 50%;
-}
-
-.about-image {
-    position: relative;
-}
-
-.about-image img {
-    width: 100%;
-    border-radius: 24px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-    transition: transform 0.4s ease;
-}
-
-.about-image:hover img {
-    transform: scale(1.02);
-}
-
-.about-image::after {
-    content: "";
-    position: absolute;
-    top: 20px;
-    right: -20px;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, rgba(196, 154, 108, 0.2) 0%, rgba(164, 124, 80, 0.2) 100%);
-    border-radius: 24px;
-    z-index: -1;
-}
-
-.about-text h2 {
-    font-size: 48px;
-    margin-bottom: 25px;
-    font-weight: 800;
-    background: linear-gradient(135deg, #2c2c2c 0%, #5a5a5a 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.about-text p {
-    font-size: 18px;
-    line-height: 1.8;
-    color: #4a4a4a;
-    font-weight: 400;
-}
-
-
-.product-section {
-    text-align: center;
-    padding: 120px 30px;
-    background: linear-gradient(180deg, #fff8f0 0%, #fff3e7 100%);
-}
-
-.product-section h2 {
-    font-size: 48px;
-    margin-bottom: 60px;
-    font-weight: 800;
-    color: #2c2c2c;
-}
-
-.product-grid {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.product-card {
-    width: calc(33.333% - 27px);
-    min-width: 280px;
-    background: #ffffff;
-    padding: 30px;
-    border-radius: 28px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-    text-align: center;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid rgba(196, 154, 108, 0.15);
-    position: relative;
-    overflow: hidden;
-}
-
-.product-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(196, 154, 108, 0.05) 0%, transparent 100%);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-.product-card:hover::before {
-    opacity: 1;
-}
-
-.product-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
-}
-
-.product-card img {
-    width: 100%;
-    border-radius: 20px;
-    margin-bottom: 20px;
-    transition: transform 0.4s ease;
-}
-
-.product-card:hover img {
-    transform: scale(1.05);
-}
-
-.product-card h3 {
-    font-size: 22px;
-    font-weight: 700;
-    color: #2c2c2c;
-}
-
-
-.testimonials {
-    background: linear-gradient(135deg, #fdf8f3 0%, #faf5ee 100%);
-    padding: 120px 30px;
-    text-align: center;
-    position: relative;
-}
-
-.testimonials h2 {
-    font-size: 48px;
-    margin-bottom: 50px;
-    font-weight: 800;
-    color: #2c2c2c;
-}
-
-.testimonial-box {
-    max-width: 800px;
-    margin: auto;
-    font-size: 22px;
-    line-height: 1.9;
-    font-style: italic;
-    color: #4a4a4a;
-    padding: 50px;
-    background: white;
-    border-radius: 24px;
-    box-shadow: 0 15px 50px rgba(0,0,0,0.08);
-    position: relative;
-    font-weight: 300;
-}
-
-.testimonial-box::before {
-    content: """;
-    position: absolute;
-    top: 15px;
-    left: 30px;
-    font-size: 80px;
-    color: rgba(196, 154, 108, 0.2);
-    font-family: Georgia, serif;
-    line-height: 1;
-}
-
-
-.newsletter {
-    text-align: center;
-    padding: 100px 40px;
-    background: linear-gradient(135deg, #c49a6c 0%, #a47c50 100%);
-    color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-.newsletter::before {
-    content: "";
-    position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-    border-radius: 50%;
-}
-
-.newsletter h2 {
-    font-size: 42px;
-    margin-bottom: 18px;
-    font-weight: 800;
-    position: relative;
-}
-
-.newsletter p {
-    font-size: 18px;
-    margin-bottom: 35px;
-    opacity: 0.95;
-    position: relative;
-}
-
-.newsletter-form {
-    display: inline-flex;
-    gap: 20px;
-    position: relative;
-}
-
-.newsletter input {
-    padding: 16px 24px;
-    width: 320px;
-    border-radius: 50px;
-    border: none;
-    outline: none;
-    font-size: 16px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    transition: box-shadow 0.3s ease;
-}
-
-.newsletter input:focus {
-    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
-}
-
-.newsletter button {
-    padding: 16px 36px;
-    background: #4a2f17;
-    color: #fff;
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-weight: 600;
-    font-size: 16px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-}
-
-.newsletter button:hover {
-    background: #3a2412;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-}
-
-
-body, main, section, .site-content, .content-area, .entry-content {
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-footer, .site-footer {
-    margin: 0;
-    padding: 60px 0;
-}
-
-
-@media (max-width: 900px) {
-    .coffee-hero h1 {
-        font-size: 38px;
-    }
-
-    .coffee-hero p {
-        font-size: 20px;
-    }
-
-    .coffee-features,
-    .product-grid,
-    .about-section {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .feature-box,
-    .about-image,
-    .about-text {
-        width: 100%;
-    }
-
-    .product-card {
-        width: 100%;
-    }
-
-    .about-image::after {
-        display: none;
-    }
-
-    .about-section {
-        gap: 40px;
-    }
-
-    .newsletter-form {
-        flex-direction: column;
-        width: 100%;
-        max-width: 400px;
-        margin: 0 auto;
-    }
-
-    .newsletter input {
-        width: 100%;
-    }
-}
-</style>
-
-<!-- HERO -->
-<section class="coffee-hero">
-    <div class="coffee-hero-content">
-        <h1>A Taste of Perfection</h1>
-        <p>Enjoy premium handcrafted coffee made fresh every day.</p>
-        <a href="#" class="coffee-btn">Explore Our Menu</a>
-    </div>
-</section>
-<br>
-
-<section class="coffee-features">
-    <div class="feature-box">
-        <h3>☕ Premium Beans</h3>
-        <p>Only the best beans roasted with care.</p>
-    </div>
-    <div class="feature-box">
-        <h3>🔥 Fresh Roast</h3>
-        <p>Perfect roasting for maximum flavor.</p>
-    </div>
-    <div class="feature-box">
-        <h3>🚚 Fast Delivery</h3>
-        <p>Get your coffee delivered right to your door.</p>
-    </div>
-</section>
-
-
-<section class="about-section">
-    <div class="about-image">
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/about-coffee.jpg" alt="Our Coffee Story">
-    </div>
-    <div class="about-text">
-        <h2>Our Story</h2>
-        <p>
-            We started as a small coffee shop with a simple mission:
-            to bring joy through exceptional coffee. Every bean is selected,
-            roasted, and prepared with passion and care.
-        </p>
-    </div>
-</section>
-
-
-<section class="product-section">
-    <h2>Customer Favorites</h2>
-    <div class="product-grid">
-        <div class="product-card">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/coffee1.jpg" alt="Dark Roast Blend">
-            <h3>Dark Roast Blend</h3>
+    <section class="dg-hero-banner">
+        <div class="dg-hero-content">
+            <span class="dg-hero-label">PREMIUM COFFEE</span>
+            <h1 class="dg-hero-heading">The Daily Grind</h1>
+            <p class="dg-hero-tagline">Discover artisan coffee roasted fresh daily. From bean to cup, we craft every moment with care and passion.</p>
+            <div class="dg-hero-buttons">
+                <a href="#contactus" class="dg-hero-btn">Contact Us</a>
+                <a href="#aboutus.php" class="dg-hero-btn dg-hero-btn-secondary">Learn More</a>
+            </div>
         </div>
-        <div class="product-card">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/coffee2.jpg" alt="Espresso Deluxe">
-            <h3>Espresso Deluxe</h3>
+        <!-- <div class="dg-hero-image"> -->
+         <img src="<?php echo get_template_directory_uri(); ?>/images/main.png" alt="Coffee Cup">
+        <!-- </div> -->
+
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="products" class="dg-products-showcase">
+        <div class="dg-section-header">
+            <h2 class="dg-section-heading">Our Signature Blends</h2>
+            <p class="dg-section-subheading">Handcrafted with passion, brewed to perfection</p>
         </div>
-        <div class="product-card">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/coffee3.jpg" alt="Caramel Latte">
-            <h3>Caramel Latte</h3>
+        <div class="dg-products-grid">
+            <div class="dg-product-item">
+            <div class="dg-product-img">
+               <img src="<?php echo get_template_directory_uri(); ?>/images/coffee.jpg" alt="Coffee Cup">
+            </div>
+                <div class="dg-product-details">
+                    <h3 class="dg-product-name">Morning Sunrise</h3>
+                    <p class="dg-product-text">A bright and smooth blend to kickstart your day with notes of citrus and honey.</p>
+                    <span class="dg-product-cost">$14.99</span>
+                </div>
+            </div>
+            <div class="dg-product-item">
+                <div class="dg-product-img">
+               <img src="<?php echo get_template_directory_uri(); ?>/images/cofe.webp" alt="Coffee Cup">
+            </div>
+                <div class="dg-product-details">
+                    <h3 class="dg-product-name">Dark Roast Reserve</h3>
+                    <p class="dg-product-text">Bold and robust with hints of chocolate and caramel. Perfect for the true coffee lover.</p>
+                    <span class="dg-product-cost">$16.99</span>
+                </div>
+            </div>
+            <div class="dg-product-item">
+                <div class="dg-product-img">
+               <img src="<?php echo get_template_directory_uri(); ?>/images/vanilla.jpg" alt="Coffee Cup">
+            </div>
+                <div class="dg-product-details">
+                    <h3 class="dg-product-name">Vanilla Dream</h3>
+                    <p class="dg-product-text">Smooth medium roast infused with natural vanilla for a sweet, comforting experience.</p>
+                    <span class="dg-product-cost">$15.99</span>
+                </div>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
+    <!-- About Section -->
+    <section id="about" class="dg-about-area">
+        <div class="dg-about-wrapper">
+            <div class="dg-about-header">
+                <h2>Why Choose The Daily Grind?</h2>
+                <p class="dg-subheading">We're more than just a coffee shop. We're a community dedicated to bringing you the finest coffee experience, one cup at a time.</p>
+            </div>
+            <div class="dg-about-features">
+                <div class="dg-feature-box">
+                    <div class="dg-feature-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h3>Ethically Sourced</h3>
+                    <p>We partner directly with farmers who practice sustainable agriculture, ensuring fair wages and environmental responsibility.</p>
+                </div>
+                <div class="dg-feature-box">
+                    <div class="dg-feature-icon"><i class="fa-solid fa-fire"></i></div>
+                    <h3>Freshly Roasted</h3>
+                    <p>Every batch is roasted in-house to perfection. We never compromise on freshness or quality.</p>
+                </div>
+                <div class="dg-feature-box">
+                    <div class="dg-feature-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3>Award Winning</h3>
+                    <p>Recognized by coffee experts and loved by our community. Our dedication to excellence shows in every sip.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Testimonials Section -->
+    <section class="dg-reviews-area">
+        <div class="dg-section-header">
+            <h2 class="dg-section-heading">What Our Customers Say</h2>
+            
+        </div>
+        <div class="dg-reviews-grid">
+            <div class="dg-review-box">
+                <p class="dg-review-quote">"The best coffee in town! The Morning Sunrise blend is now my daily ritual. The staff is friendly and the atmosphere is perfect for working or relaxing."</p><br>
+                <p class="dg-review-name">— Sarah Johnson</p>
+            </div>
+            <div class="dg-review-box">
+                <p class="dg-review-quote">"I've tried coffee shops all over the city, but nothing compares to The Daily Grind. Their Dark Roast Reserve is incredible, and you can taste the quality in every sip."</p>
+                <p class="dg-review-name">— Michael Chen</p>
+            </div>
+            <div class="dg-review-box">
+                <p class="dg-review-quote">"A hidden gem! Great coffee, wonderful pastries, and the most welcoming vibe. It's become my favorite spot to meet friends and get work done."</p><br>
+                <p class="dg-review-name">— Emma Rodriguez</p>
+            </div>
+        </div>
+    </section>
 
-
-<section class="newsletter">
-    <h2>Join Our Coffee Club</h2>
-    <p>Get exclusive offers and updates.</p>
-    <div class="newsletter-form">
-        <input type="email" placeholder="Enter your email">
-        <button>Subscribe</button>
-    </div>
-</section>
-<br>
+    <!-- CTA Section -->
+    <section class="dg-callout-area">
+        <h2>Have a Question or Need Help?</h2>
+        <p>We’re here to help you to get in touch with us anytime</p>
+        <a href="<?php echo home_url('/contact'); ?>" class="dg-callout-btn">Contact Us</a>
+    </section>
 <?php get_footer(); ?>
