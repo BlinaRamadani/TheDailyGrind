@@ -6,17 +6,17 @@
             <h1 class="dg-hero-heading">The Daily Grind</h1>
             <p class="dg-hero-tagline">Discover artisan coffee roasted fresh daily. From bean to cup, we craft every moment with care and passion.</p>
             <div class="dg-hero-buttons">
-                <a href="#contactus" class="dg-hero-btn">Contact Us</a>
-                <a href="#aboutus.php" class="dg-hero-btn dg-hero-btn-secondary">Learn More</a>
+                <a href="<?php echo site_url('/contact-us'); ?>" class="dg-hero-btn">
+                Contact Us
+                </a>
+                <a href="<?php echo site_url('/about-us'); ?>" class="dg-hero-btn dg-hero-btn-secondary">
+                Learn More
+                </a>
             </div>
         </div>
-        <!-- <div class="dg-hero-image"> -->
          <img src="<?php echo get_template_directory_uri(); ?>/images/main.png" alt="Coffee Cup">
-        <!-- </div> -->
-
     </section>
 
-    <!-- Featured Products Section -->
     <section id="products" class="dg-products-showcase">
         <div class="dg-section-header">
             <h2 class="dg-section-heading">Our Signature Blends</h2>
@@ -56,7 +56,6 @@
         </div>
     </section>
 
-    <!-- About Section -->
     <section id="about" class="dg-about-area">
         <div class="dg-about-wrapper">
             <div class="dg-about-header">
@@ -83,7 +82,6 @@
         </div>
     </section>
 
-    <!-- Testimonials Section -->
     <section class="dg-reviews-area">
         <div class="dg-section-header">
             <h2 class="dg-section-heading">What Our Customers Say</h2>
@@ -105,10 +103,9 @@
         </div>
     </section>
 
-    <!-- CTA Section -->
     <section class="dg-callout-area">
         <h2>Have a Question or Need Help?</h2>
         <p>We’re here to help you to get in touch with us anytime</p>
-        <a href="<?php echo home_url('/contact'); ?>" class="dg-callout-btn">Contact Us</a>
+        <a href="<?php echo site_url('/contact-us'); ?>" class="dg-callout-btn">Contact Us</a>
     </section>
 <?php get_footer(); ?>

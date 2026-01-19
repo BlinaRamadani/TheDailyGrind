@@ -5,7 +5,6 @@ Template Name: Contact Us
 get_header();
 ?>
 
-<!-- Contact Section Between Header & Footer -->
 <section class="contact-section">
     <div class="contact-card">
         <h2>Contact Us</h2>

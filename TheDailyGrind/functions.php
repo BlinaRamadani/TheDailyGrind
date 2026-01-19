@@ -25,7 +25,6 @@ add_action ('wp_enqueue_scripts', 'thedailygrind_js');
 
 add_action('wp_enqueue_scripts', function () {
 
-  // Only on pages using aboutus.php
   if ( is_page_template('aboutus.php') ) {
     wp_enqueue_script(
       'tailwind-play',

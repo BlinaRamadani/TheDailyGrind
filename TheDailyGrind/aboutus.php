@@ -1,19 +1,16 @@
 <?php
 /*
 Template Name: About Us
-Template Post Type: page
 */
 get_header();
 ?>
 
 
-<!-- HERO -->
 <section class="about-hero">
     <h1>Our Coffee Story</h1>
     <p>Brewing passion, serving community, one cup at a time</p>
 </section>
 
-<!-- Coffee Story / Values Section -->
 <section class="about-section">
     <h2>Our Coffee Philosophy</h2>
     <div class="grid-3x2">
@@ -50,10 +47,6 @@ get_header();
     </div>
 </section>
 
-
-
-
-<!-- TEAM (DYNAMIC) -->
 <section class="team-section">
     <div class="about-container">
         <h2>Meet Our Team</h2>
